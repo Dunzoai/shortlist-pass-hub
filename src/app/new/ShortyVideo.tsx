@@ -20,8 +20,7 @@ declare global {
 type Lang = "en" | "es";
 type Files = { wide: string; tall: string; wideposter: string; tallposter: string };
 
-// Spanish files get added later; until then Spanish falls back to English. When they exist, fill in FILES.es:
-// { wide: BASE + "shorty-wide-es.mp4", tall: BASE + "shorty-tall-es.mp4", wideposter: ..., tallposter: ... }
+// English and Spanish versions. Each language has its own song (Spanish: "Contrata a Shorty", reggaeton).
 const BASE = "/videos/";
 const FILES: Record<Lang, Files | null> = {
   en: {
@@ -30,7 +29,12 @@ const FILES: Record<Lang, Files | null> = {
     wideposter: BASE + "shorty-wide-poster.jpg",
     tallposter: BASE + "shorty-tall-poster.jpg",
   },
-  es: null,
+  es: {
+    wide: BASE + "shorty-wide-es.mp4",
+    tall: BASE + "shorty-tall-es.mp4",
+    wideposter: BASE + "shorty-wide-es-poster.jpg",
+    tallposter: BASE + "shorty-tall-es-poster.jpg",
+  },
 };
 const LABELS: Record<Lang, { on: string; off: string }> = {
   en: { on: "Sound on", off: "Sound off" },
