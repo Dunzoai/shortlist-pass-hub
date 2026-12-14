@@ -1,7 +1,9 @@
-/* Home page v7: each section's script from the handoff index.html, unchanged and in page order.
+/* Home page v7: each section's script from the handoff index.html, in page order; unchanged except the hero's
+   rotating line, which goes through T() for the language toggle.
    Generated: do not hand-edit. The page calls window.__slV7Init() once the markup is in place. */
 (function(){
 window.__slV7Init = function(){
+var T=function(s){ return window.__slV7T ? window.__slV7T(s) : s; };
 /* ---- script 1 ---- */
 (function(){
 var LINES=[["answers 24/7", "answers"], ["handles bookings", "bookings"], ["takes orders", "orders"], ["posts to your socials", "socials"], ["texts your regulars", "texts"], ["sends financial reports", "reports"], ["writes blog posts", "blog"], ["handles loyalty rewards", "loyalty"], ["makes your life easier", "easier"]], BEAT=2.6, REST=1.6;
@@ -18,11 +20,11 @@ function start(){
     var t=(performance.now()/1000-t0)%CYCLE, i=Math.floor(t/BEAT), local=t-i*BEAT, idx=i<N?i:-1;
     if(idx!==last){ last=idx; if(idx>=0) loop.play(LINES[idx][1]); else loop.rest(); }
     var prev=idx<0?N-1:(idx===0?-1:idx-1), txt, y;
-    if(idx<0){ var u=Math.min(1,local/0.3); txt=LINES[N-1][0]; y=-100*u*u; }
-    else if(local<0.3&&prev>=0){ var u2=local/0.3; txt=LINES[prev][0]; y=-100*u2*u2; }
-    else if(local<0.3){ txt=LINES[idx][0]; y=100; }
-    else { var u3=Math.min(1,(local-0.3)/0.35); txt=LINES[idx][0]; y=100*Math.pow(1-u3,3); }
-    if(RM){ txt = idx<0?LINES[N-1][0]:LINES[idx][0]; y=0; }
+    if(idx<0){ var u=Math.min(1,local/0.3); txt=T(LINES[N-1][0]); y=-100*u*u; }
+    else if(local<0.3&&prev>=0){ var u2=local/0.3; txt=T(LINES[prev][0]); y=-100*u2*u2; }
+    else if(local<0.3){ txt=T(LINES[idx][0]); y=100; }
+    else { var u3=Math.min(1,(local-0.3)/0.35); txt=T(LINES[idx][0]); y=100*Math.pow(1-u3,3); }
+    if(RM){ txt = idx<0?T(LINES[N-1][0]):T(LINES[idx][0]); y=0; }
     if(el.textContent!==txt) el.textContent=txt; el.style.transform='translateY('+y+'%)';
     requestAnimationFrame(step);
   }
