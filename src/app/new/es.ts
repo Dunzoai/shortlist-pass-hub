@@ -26,7 +26,7 @@ export const ES: Record<string, string> = {
   "Barbershop, food truck, salon...": "Barbería, food truck, salón...",
 
   // Video (hidden for now)
-  "Built for the stuff you're too busy to do.": "Hecho para lo que no te da tiempo de hacer.",
+  "Built for the stuff you're too busy to do.": "Creado para lo que no te da tiempo de hacer.",
   "Hand Shorty a job and he handles the rest, from running your front desk and marketing your business to winning new customers and keeping your regulars coming back.":
     "Dale un trabajo a Shorty y él se encarga del resto, desde atender tu recepción y promocionar tu negocio hasta conseguir clientes nuevos y hacer que tus clientes fijos sigan volviendo.",
   "TIME CLOCK": "RELOJ DE ENTRADA",
