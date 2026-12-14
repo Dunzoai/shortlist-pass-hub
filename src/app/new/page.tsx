@@ -1,12 +1,13 @@
 import { V7_MARKUP } from "./markup";
 import { V7Runner } from "./V7Runner";
+import { ShortyVideo } from "./ShortyVideo";
 
 // The handoff markup (markup.ts) stays exactly as delivered. This file decides which sections show, in what order,
 // and carries the copy edits made since the handoff. Nothing is deleted: a hidden section is still on the page,
 // just display:none, so flipping its flag back to true brings it back (same as SHOW_VIDEO always worked).
 
-// Section 2 ("Built for the stuff you're too busy to do.", the video card) is hidden until the real video is ready.
-const SHOW_VIDEO = false;
+// Section 2 ("Built for the stuff you're too busy to do."): the Shorty launch video (ShortyVideo.tsx), on since 2026-12-14.
+const SHOW_VIDEO = true;
 // Trimmed 2026-12-14 to shorten the page. Flip any of these to true to show that section again.
 const SHOW_BOSS = false; //  "Run the shop from your app or your favorite AI."
 const SHOW_CTRL = false; //  "Hands off, but always in charge."
@@ -70,6 +71,30 @@ const TOGGLE_CSS =
   "#sec-hero .brand,#sec-hero .signin{white-space:nowrap}" +
   "@media (max-width:480px){#sec-hero .v7r{gap:6px}#sec-hero .v7lang{font-size:12px}#sec-hero .v7lang b{padding:7px 8px}}";
 
+// The handoff's placeholder video card (illustration + "Watch his first shift · 0:24") is swapped for the real video's box.
+// The card stays in markup.ts untouched; it is just not rendered. ShortyVideo.tsx fills the box.
+const VIDEO_CARD_START = '<div class="card">';
+const VIDEO_CARD_END = "0:24</a></div>";
+const VIDEO_BOX = '<div class="shorty-video" id="shortyVideo"></div>';
+// The video box's CSS, word for word from the drop-in package (shorty-video.html).
+const SHORTY_VIDEO_CSS =
+  ".shorty-video{position:relative;width:100%;max-width:1200px;aspect-ratio:16/9;border-radius:28px;overflow:hidden;" +
+  "background:#1C1C1E;isolation:isolate}" +
+  "@media (max-width:767px){.shorty-video{aspect-ratio:4/5;max-width:520px;border-radius:24px}}" +
+  ".shorty-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}" +
+  ".shorty-video .sv-sound{position:absolute;right:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:8px;" +
+  "background:rgba(28,28,30,.72);color:#71EEB8;border:1.5px solid rgba(113,238,184,.5);border-radius:999px;" +
+  "padding:9px 16px 9px 12px;font:600 15px system-ui,-apple-system,sans-serif;cursor:pointer;" +
+  "backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}" +
+  ".shorty-video .sv-sound svg{width:20px;height:20px}";
+
+// Placed like a launch-video page: headline and subline centered above, the video in a big rounded card, up to 1200px
+// wide on desktop and nearly full width on phones (16px each side).
+const VIDEO_CSS =
+  SHORTY_VIDEO_CSS +
+  "#sec-video .wrap{max-width:1200px}#sec-video .shorty-video{margin-top:48px}" +
+  "@media (max-width:767px){#sec-video .v7{padding-left:16px;padding-right:16px}#sec-video .shorty-video{margin-top:32px}}";
+
 // The page alternates these two backgrounds down the visible sections, starting with the hero on the first.
 const BG = ["#1f2124", "#18191b"];
 
@@ -94,8 +119,14 @@ function build() {
     if (html.split(from).length !== 2) throw new Error(`new-home: copy edit not found exactly once in ${id}: ${from}`);
     parts.set(id, html.replace(from, to));
   }
+  const video = parts.get("sec-video")!;
+  const a = video.indexOf(VIDEO_CARD_START);
+  const b = video.indexOf(VIDEO_CARD_END);
+  if (a < 0 || b < a || video.indexOf(VIDEO_CARD_START, a + 1) >= 0 || video.indexOf(VIDEO_CARD_END, b + 1) >= 0)
+    throw new Error("new-home: video card not found exactly once in sec-video");
+  parts.set("sec-video", video.slice(0, a) + VIDEO_BOX + video.slice(b + VIDEO_CARD_END.length));
 
-  const css: string[] = [TOGGLE_CSS];
+  const css: string[] = [TOGGLE_CSS, VIDEO_CSS];
   let n = 0;
   for (const s of SECTIONS) {
     if (!s.show) {
@@ -119,6 +150,7 @@ export default function NewHomeV7Page() {
       <style dangerouslySetInnerHTML={{ __html: PAGE.css }} />
       <div id="v7" data-lang="en" dangerouslySetInnerHTML={{ __html: PAGE.html }} />
       <V7Runner />
+      <ShortyVideo />
     </>
   );
 }
