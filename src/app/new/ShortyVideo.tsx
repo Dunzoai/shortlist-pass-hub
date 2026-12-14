@@ -40,6 +40,11 @@ const LABELS: Record<Lang, { on: string; off: string }> = {
   en: { on: "Sound on", off: "Sound off" },
   es: { on: "Activar sonido", off: "Silenciar" },
 };
+// Added after the package: a play/pause button (bottom-left) and a seek bar along the bottom to rewind or skip ahead.
+const CONTROLS: Record<Lang, { play: string; pause: string; seek: string }> = {
+  en: { play: "Play video", pause: "Pause video", seek: "Video position" },
+  es: { play: "Reproducir video", pause: "Pausar video", seek: "Posición del video" },
+};
 
 // The box is in the server-rendered markup; there is none on the server pass, so nothing renders until the browser has it.
 const noSubscribe = () => () => {};
@@ -56,7 +61,11 @@ export function ShortyVideo() {
   const box = useSyncExternalStore(noSubscribe, getBox, () => null);
   const lang = useSyncExternalStore(subscribeLang, htmlLang, (): Lang => "en");
   const [muted, setMuted] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const seekRef = useRef<HTMLInputElement>(null);
+  // Set when the visitor pauses it themselves: scrolling back or switching language then leaves it paused.
+  const userPaused = useRef(false);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -87,7 +96,7 @@ export function ShortyVideo() {
             v.currentTime = t;
           } catch {}
         }
-        if ((wasPlaying || visible) && !reduce) v.play().catch(() => {});
+        if ((wasPlaying || (visible && !userPaused.current)) && !reduce) v.play().catch(() => {});
       };
       v.addEventListener("loadedmetadata", pending);
       v.poster = p.poster;
@@ -104,7 +113,7 @@ export function ShortyVideo() {
         (entries) =>
           entries.forEach((e) => {
             visible = e.isIntersecting;
-            if (visible && !reduce) v.play().catch(() => {});
+            if (visible && !reduce && !userPaused.current) v.play().catch(() => {});
             else v.pause();
           }),
         { threshold: 0.35 },
@@ -118,8 +127,40 @@ export function ShortyVideo() {
       load(true);
     };
 
+    // Keep the play/pause icon and the seek bar in step with the video.
+    let raf = 0;
+    const paint = () => {
+      const bar = seekRef.current;
+      if (bar && v.duration) {
+        const f = v.currentTime / v.duration;
+        bar.value = String(Math.round(f * 1000));
+        bar.style.setProperty("--p", (f * 100).toFixed(2) + "%");
+      }
+    };
+    const tick = () => {
+      paint();
+      raf = v.paused ? 0 : requestAnimationFrame(tick);
+    };
+    const onPlay = () => {
+      setPlaying(true);
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const onPause = () => {
+      setPlaying(false);
+      paint();
+    };
+    v.addEventListener("play", onPlay);
+    v.addEventListener("pause", onPause);
+    v.addEventListener("seeked", paint);
+    v.addEventListener("loadedmetadata", paint);
+
     load(false);
     return () => {
+      cancelAnimationFrame(raf);
+      v.removeEventListener("play", onPlay);
+      v.removeEventListener("pause", onPause);
+      v.removeEventListener("seeked", paint);
+      v.removeEventListener("loadedmetadata", paint);
       phone.removeEventListener("change", onPhone);
       io?.disconnect();
       if (pending) v.removeEventListener("loadedmetadata", pending);
@@ -130,9 +171,50 @@ export function ShortyVideo() {
 
   if (!box) return null;
   const label = muted ? LABELS[lang].on : LABELS[lang].off;
+  const c = CONTROLS[lang];
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      userPaused.current = false;
+      v.play().catch(() => {});
+    } else {
+      userPaused.current = true;
+      v.pause();
+    }
+  };
   return createPortal(
     <>
-      <video ref={videoRef} muted loop playsInline preload="metadata" />
+      <video ref={videoRef} muted loop playsInline preload="metadata" onClick={togglePlay} />
+      <button className="sv-play" type="button" aria-label={playing ? c.pause : c.play} onClick={togglePlay}>
+        {playing ? (
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1.2" />
+            <rect x="14" y="5" width="4" height="14" rx="1.2" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+          </svg>
+        )}
+      </button>
+      <input
+        ref={seekRef}
+        className="sv-seek"
+        type="range"
+        min={0}
+        max={1000}
+        step={1}
+        defaultValue={0}
+        aria-label={c.seek}
+        onInput={(e) => {
+          const v = videoRef.current;
+          if (!v || !v.duration) return;
+          const f = Number(e.currentTarget.value) / 1000;
+          v.currentTime = f * v.duration;
+          e.currentTarget.style.setProperty("--p", (f * 100).toFixed(2) + "%");
+        }}
+      />
       <button
         className="sv-sound"
         type="button"
@@ -141,7 +223,10 @@ export function ShortyVideo() {
           const v = videoRef.current;
           if (!v) return;
           v.muted = !v.muted;
-          if (v.paused) v.play().catch(() => {});
+          if (v.paused) {
+            userPaused.current = false;
+            v.play().catch(() => {});
+          }
           setMuted(v.muted);
         }}
       >

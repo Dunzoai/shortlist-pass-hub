@@ -88,10 +88,30 @@ const SHORTY_VIDEO_CSS =
   "backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}" +
   ".shorty-video .sv-sound svg{width:20px;height:20px}";
 
+// Play/pause button and seek bar (added after the package, ShortyVideo.tsx), in the same seafoam-on-glass look as
+// the sound pill. The button sits bottom-left at the pill's height; the seek bar runs along the bottom, under both.
+const SHORTY_CONTROLS_CSS =
+  ".shorty-video video{cursor:pointer}" +
+  ".shorty-video .sv-play{position:absolute;left:16px;bottom:16px;z-index:2;width:42px;height:42px;padding:0;" +
+  "display:flex;align-items:center;justify-content:center;background:rgba(28,28,30,.72);color:#71EEB8;" +
+  "border:1.5px solid rgba(113,238,184,.5);border-radius:999px;cursor:pointer;" +
+  "backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}" +
+  ".shorty-video .sv-play svg{width:18px;height:18px}" +
+  ".shorty-video .sv-seek{--p:0%;position:absolute;left:24px;right:24px;bottom:0;z-index:1;height:14px;margin:0;" +
+  "-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}" +
+  ".shorty-video .sv-seek::-webkit-slider-runnable-track{height:4px;border-radius:999px;" +
+  "background:linear-gradient(to right,#71EEB8 var(--p),rgba(255,255,255,.28) var(--p))}" +
+  ".shorty-video .sv-seek::-moz-range-track{height:4px;border-radius:999px;" +
+  "background:linear-gradient(to right,#71EEB8 var(--p),rgba(255,255,255,.28) var(--p))}" +
+  ".shorty-video .sv-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;" +
+  "border-radius:50%;background:#71EEB8;border:0}" +
+  ".shorty-video .sv-seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#71EEB8;border:0}" +
+  ".shorty-video .sv-play:focus-visible,.shorty-video .sv-seek:focus-visible{outline:2px solid #71EEB8;outline-offset:2px}";
 // Placed like a launch-video page: headline and subline centered above, the video in a big rounded card, up to 1200px
 // wide on desktop and nearly full width on phones (16px each side).
 const VIDEO_CSS =
   SHORTY_VIDEO_CSS +
+  SHORTY_CONTROLS_CSS +
   "#sec-video .wrap{max-width:1200px}#sec-video .shorty-video{margin-top:48px}" +
   "@media (max-width:767px){#sec-video .v7{padding-left:16px;padding-right:16px}#sec-video .shorty-video{margin-top:32px}}";
 
