@@ -11,11 +11,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/new",
-        destination: "/",
-        permanent: false,
-      },
+      // "/new" used to redirect to "/" (after the last staging page went live); it now stages the v7 home page.
       {
         source: "/shorty",
         destination: "/smartpages",
