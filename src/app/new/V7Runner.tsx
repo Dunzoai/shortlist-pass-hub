@@ -55,6 +55,7 @@ function setLang(host: HTMLElement, next: Lang) {
   document.documentElement.lang = next;
   document.title = swap(document.title) ?? document.title;
   translate(host);
+  window.setShortyVideoLang?.(next); // the launch video swaps its files (Spanish falls back to English for now) and its sound label
   try {
     localStorage.setItem(LANG_KEY, next);
   } catch {}
