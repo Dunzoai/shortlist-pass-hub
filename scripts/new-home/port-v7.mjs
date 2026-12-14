@@ -55,11 +55,17 @@ fs.writeFileSync(
 );
 
 // ---- scripts: each section's script, unchanged, run in order by init() ----
-const js = `/* Home page v7: each section's script from the handoff index.html, unchanged and in page order.
+// The one change to the handoff scripts: the hero's rotating line goes through T() so the English/Spanish toggle
+// (V7Runner.tsx) can show it in Spanish. T() returns the English line untouched when the page is in English.
+const tScripts = scripts.map((s) => s.replace(/LINES\[([^\]]+)\]\[0\]/g, "T(LINES[$1][0])"));
+if (tScripts[0] === scripts[0]) throw new Error("hero script: rotating line not found for the language hook");
+const js = `/* Home page v7: each section's script from the handoff index.html, in page order; unchanged except the hero's
+   rotating line, which goes through T() for the language toggle.
    Generated: do not hand-edit. The page calls window.__slV7Init() once the markup is in place. */
 (function(){
 window.__slV7Init = function(){
-${scripts.map((s, i) => `/* ---- script ${i + 1} ---- */\n${s}`).join("\n\n")}
+var T=function(s){ return window.__slV7T ? window.__slV7T(s) : s; };
+${tScripts.map((s, i) => `/* ---- script ${i + 1} ---- */\n${s}`).join("\n\n")}
 
 /* ---- signup boxes (hero and section 11): Hire Shorty -> app.shortlistpass.com/freeshorty ---- */
 ["sec-hero","sec-close"].forEach(function(id){

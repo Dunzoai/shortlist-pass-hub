@@ -48,6 +48,28 @@ const COPY: [string, string, string][] = [
   ],
 ];
 
+// Markup added since the handoff, applied the same way: the English/Spanish toggle beside "Sign in" (V7Runner.tsx runs it).
+const ADDED: [string, string, string][] = [
+  [
+    "sec-hero",
+    '<a class="signin" href="https://app.shortlistpass.com">Sign in</a>',
+    '<span class="v7r"><button type="button" class="v7lang" aria-label="English / Español"><b data-l="en">EN</b><b data-l="es">ES</b></button>' +
+      '<a class="signin" href="https://app.shortlistpass.com">Sign in</a></span>',
+  ],
+];
+
+// The toggle is a pill like "Sign in", with the current language lit in seafoam. It overrides the hero's own
+// button rule (the big seafoam Hire Shorty button) property by property.
+const TOGGLE_CSS =
+  "#sec-hero .v7r{display:flex;align-items:center;gap:8px}" +
+  "#sec-hero .v7lang{display:inline-flex;gap:2px;margin:0;background:#2d3034;color:#8f938e;border:0;border-radius:999px;" +
+  "padding:3px;font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer}" +
+  "#sec-hero .v7lang b{padding:7px 10px;border-radius:999px;font-weight:600}" +
+  '#v7[data-lang="en"] .v7lang b[data-l="en"],#v7[data-lang="es"] .v7lang b[data-l="es"]{background:#71EEB8;color:#10261c}' +
+  // Phones: the brand, toggle and Sign in share one 334px row, so nothing may wrap and the toggle tightens up.
+  "#sec-hero .brand,#sec-hero .signin{white-space:nowrap}" +
+  "@media (max-width:480px){#sec-hero .v7r{gap:6px}#sec-hero .v7lang{font-size:12px}#sec-hero .v7lang b{padding:7px 8px}}";
+
 // The page alternates these two backgrounds down the visible sections, starting with the hero on the first.
 const BG = ["#1f2124", "#18191b"];
 
@@ -67,13 +89,13 @@ function splitSections(markup: string): Map<string, string> {
 
 function build() {
   const parts = splitSections(V7_MARKUP);
-  for (const [id, from, to] of COPY) {
+  for (const [id, from, to] of [...COPY, ...ADDED]) {
     const html = parts.get(id)!;
     if (html.split(from).length !== 2) throw new Error(`new-home: copy edit not found exactly once in ${id}: ${from}`);
     parts.set(id, html.replace(from, to));
   }
 
-  const css: string[] = [];
+  const css: string[] = [TOGGLE_CSS];
   let n = 0;
   for (const s of SECTIONS) {
     if (!s.show) {
@@ -95,7 +117,7 @@ export default function NewHomeV7Page() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: PAGE.css }} />
-      <div id="v7" dangerouslySetInnerHTML={{ __html: PAGE.html }} />
+      <div id="v7" data-lang="en" dangerouslySetInnerHTML={{ __html: PAGE.html }} />
       <V7Runner />
     </>
   );
