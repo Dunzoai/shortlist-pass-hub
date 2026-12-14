@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { V7_MARKUP } from "./markup";
 import { V7Runner } from "./V7Runner";
 import { ShortyVideo } from "./ShortyVideo";
@@ -163,6 +164,50 @@ function build() {
 }
 
 const PAGE = build();
+
+// Link previews (iMessage, WhatsApp, Facebook, X) read the HTML once and never see the EN | ES toggle, so the Spanish
+// card is served at the Spanish address: /new?lang=es. Everything else gets the English card.
+const SITE = "https://www.shortlistpass.com";
+const SHARE = {
+  en: {
+    url: `${SITE}/new`,
+    locale: "en_US",
+    pageTitle: "Shortlist Pass: hire Shorty, your digital coworker",
+    title: "Shorty is your AI employee",
+    description: "He answers, books, posts and sells for your small business. Watch the video.",
+    image: `${SITE}/og/shorty-og-en.png`,
+  },
+  es: {
+    url: `${SITE}/new?lang=es`,
+    locale: "es_US",
+    pageTitle: "Shortlist Pass: contrata a Shorty, tu compañero de trabajo digital",
+    title: "Shorty es tu empleado con IA",
+    description: "Responde, agenda, publica y vende por tu negocio. Mira el video.",
+    image: `${SITE}/og/shorty-og-es.png`,
+  },
+};
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const s = SHARE[(await searchParams).lang === "es" ? "es" : "en"];
+  return {
+    title: { absolute: s.pageTitle },
+    description: s.description,
+    openGraph: {
+      type: "website",
+      url: s.url,
+      siteName: "Shortlist Pass",
+      locale: s.locale,
+      title: s.title,
+      description: s.description,
+      images: [{ url: s.image, width: 1200, height: 630, alt: s.title }],
+    },
+    twitter: { card: "summary_large_image", title: s.title, description: s.description, images: [s.image] },
+  };
+}
 
 export default function NewHomeV7Page() {
   return (

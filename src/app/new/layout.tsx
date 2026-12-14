@@ -7,6 +7,17 @@ import "./new-home.css";
 export const metadata: Metadata = {
   title: { absolute: "Shortlist Pass: hire Shorty, your digital coworker" },
   robots: { index: false, follow: false },
+  // Shorty favicon set (shorty-video-web package), for /new only: the files live in /new-home/icons/, not the site root,
+  // so the live home page and the rest of the site keep their own icon. Move to the root when v7 replaces "/".
+  icons: {
+    icon: [
+      { url: "/new-home/icons/favicon.ico", sizes: "any" },
+      { url: "/new-home/icons/favicon.svg", type: "image/svg+xml" },
+      { url: "/new-home/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/new-home/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/new-home/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function NewHomeV7Layout({ children }: { children: React.ReactNode }) {
