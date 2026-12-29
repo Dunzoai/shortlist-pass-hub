@@ -59,7 +59,7 @@ Being tested; not open to the public yet. No public address or tool names. Early
 - [Agents](https://www.shortlistpass.com/agents): the agent landing page.
 - [Food trucks](https://www.shortlistpass.com/foodtrucks): Shorty for food trucks.
 - [For brands](https://www.shortlistpass.com/brands): Shorty for bakers, barbers, realtors and other solo businesses.
-- [Smart Assistant](https://www.shortlistpass.com/smartassistant): the assistant product page, with [business](https://www.shortlistpass.com/smartassistant/business) and [HOA](https://www.shortlistpass.com/smartassistant/hoa) versions.
+- [For HOAs](https://www.shortlistpass.com/smartassistant/hoa): Shorty for HOAs and communities, free.
 - [Social](https://www.shortlistpass.com/social): social media management.
 - [Digital](https://www.shortlistpass.com/digital): websites and custom builds.
 - [Portfolio](https://www.shortlistpass.com/portfolio): websites we've built.

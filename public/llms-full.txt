@@ -77,7 +77,7 @@ Shortlist Pass Company (The Shortlist Co), Grand Strand / Myrtle Beach, South Ca
 - https://www.shortlistpass.com/foodtrucks
 - https://www.shortlistpass.com/brands
 - https://www.shortlistpass.com/rentals
-- https://www.shortlistpass.com/smartassistant (and /smartassistant/business, /smartassistant/hoa)
+- https://www.shortlistpass.com/smartassistant/hoa (for HOAs)
 - https://www.shortlistpass.com/social
 - https://www.shortlistpass.com/digital
 - https://www.shortlistpass.com/portfolio

@@ -45,7 +45,8 @@ const COPY: [string, string, string][] = [
   [
     "sec-find",
     "Shorty answers for your business with your real hours, prices and open slots. They book or order right there, and it lands in your app like any other customer.</p>",
-    "it can find your business, with your real hours and prices. They tap through and book or order on your page, and it lands in your app like any other customer. You can run your shop from ChatGPT or Claude too.</p>",
+    "it can find your business, with your real hours and prices. They tap through and book or order on your page, and it lands in your app like any other customer. " +
+      'Want to run your shop from ChatGPT or Claude? <a href="mailto:hello@shortlistpass.com">Ask us</a>.</p>',
   ],
   // The demo chat, same card and look: the AI finds Inkwell and gives the price, then the customer books on Inkwell's page.
   // No open times, no time buttons, no "You're booked" (the connector cannot see times or book).
@@ -146,6 +147,8 @@ const VIDEO_CSS =
 // section don't move. On phones (stacked) the box itself is shorter.
 const FIND_CSS =
   "#sec-find .bk{margin-top:12px}" +
+  // "Ask us" (mailto) in the paragraph: seafoam and underlined, like a link should read on the dark page.
+  "#sec-find .sub a{color:#71EEB8;text-decoration:underline;text-underline-offset:3px}" +
   "#sec-find .win{top:90px;bottom:80px}" +
   "@media (max-width:900px){#sec-find .vis{height:545px}#sec-find .win{top:0;bottom:0}}";
 

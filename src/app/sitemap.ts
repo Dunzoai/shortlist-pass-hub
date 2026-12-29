@@ -8,7 +8,7 @@ import type { MetadataRoute } from "next";
 // Supabase project with no businesses table, so the old code here always came back empty.)
 //
 // Kept out on purpose (old, private or test, and marked noindex): /old, /classic, /localist, /smartassistant-v2,
-// /smartassistant/hoa/pitch, /dev/*.
+// /smartassistant/hoa/pitch, /dev/*. /smartassistant and /smartassistant/business redirect to / (next.config.ts).
 
 const BASE = "https://www.shortlistpass.com";
 
@@ -19,9 +19,7 @@ const PAGES: [path: string, lastModified: string, priority: number][] = [
   ["/brands", "2026-11-24", 0.8],
   ["/rentals", "2026-10-19", 0.8],
   ["/agents", "2026-12-29", 0.8],
-  ["/smartassistant", "2026-11-25", 0.7],
-  ["/smartassistant/business", "2026-03-14", 0.6],
-  ["/smartassistant/hoa", "2026-11-25", 0.7],
+  ["/smartassistant/hoa", "2026-12-29", 0.7],
   ["/social", "2026-01-03", 0.6],
   ["/digital", "2026-01-03", 0.6],
   ["/portfolio", "2026-04-03", 0.5],

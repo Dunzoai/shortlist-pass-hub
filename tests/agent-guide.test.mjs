@@ -81,3 +81,19 @@ test("the tool list matches loyalty-pwa's MCP route", { skip: !existsSync(APP_MC
   assert.ok(registered.length > 0, "could not read the tool names from app/mcp/route.ts");
   assert.deepEqual([...registered].sort(), [...TOOLS].sort());
 });
+
+// /smartassistant and /smartassistant/business redirect to / (old price, free trial, sample stats). They stay out of
+// every list; /smartassistant/hoa stays in.
+test("the old Smart Assistant pages are out of every list and redirect home", () => {
+  const OLD = /shortlistpass\.com\/smartassistant(?:\/business)?(?![\w/-])|["'`]\/smartassistant(?:\/business)?["'`]/;
+  const lists = {
+    "src/app/sitemap.ts": read("src/app/sitemap.ts"),
+    "src/components/Nav.tsx": read("src/components/Nav.tsx"),
+    ...GUIDE,
+  };
+  for (const [f, s] of Object.entries(lists)) assert.doesNotMatch(s, OLD, `${f} still lists an old Smart Assistant page`);
+  assert.match(lists["src/app/sitemap.ts"], /"\/smartassistant\/hoa"/, "the HOA page must stay in the sitemap");
+  const cfg = read("next.config.ts");
+  for (const p of ["/smartassistant", "/smartassistant/business"])
+    assert.match(cfg, new RegExp(`source: "${p}", destination: "/", permanent: false`), `next.config.ts: ${p} -> / (temporary)`);
+});

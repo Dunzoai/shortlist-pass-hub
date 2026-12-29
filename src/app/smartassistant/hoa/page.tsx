@@ -510,7 +510,7 @@ function ObjectionSection() {
               No. It's free.
             </p>
             <p className="text-[#9ca3af] leading-relaxed">
-              The businesses and vendors in the network cover the cost. You bring the residents. We handle everything else.
+              Your community app, Shorty, events and phone alerts are free. Texting residents and posting to Facebook are optional, $30 a month.
             </p>
           </motion.div>
 
@@ -727,21 +727,13 @@ function ContactSection() {
 // FOOTER
 // =============================================================================
 
+// Only links that go somewhere (2026-12-29): the old Smart Assistant links and the "#" placeholders are gone.
 const footerLinks = {
-  Product: [
-    { label: 'How It Works', href: '/smartassistant#solution' },
-    { label: 'Pricing', href: '/smartassistant#pricing' },
-    { label: 'Tool Shed', href: '/smartassistant#toolshed' },
-  ],
-  Company: [
-    { label: 'About', href: '#' },
-    { label: 'Blog', href: '#' },
-    { label: 'Support', href: '#' },
-  ],
+  Product: [{ label: 'Pricing', href: '/faq' }],
+  Company: [{ label: 'Support', href: 'mailto:hello@shortlistpass.com' }],
   Legal: [
-    { label: 'Privacy', href: '#' },
-    { label: 'Terms', href: '#' },
-    { label: 'Security', href: '#' },
+    { label: 'Privacy', href: 'https://app.shortlistpass.com/privacy' },
+    { label: 'Terms', href: 'https://app.shortlistpass.com/terms' },
   ],
 };
 

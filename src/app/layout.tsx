@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import "./globals.css";
 /* the fallback faces every self-hosted font names (Google's exact metrics) — see src/lib/fonts.ts */
 import "../fonts/fallbacks.css";
@@ -73,11 +72,10 @@ export default function RootLayout({
       <body className={`${Sora.variable} ${libreBaskerville.variable} ${cormorantGaramond.variable} ${Inter.variable} font-sans antialiased bg-[#F4F1EC] text-[#222222]`}>
         <Nav />
         {children}
-        <Script
-          src="/widget.js"
-          data-slp-subdomain="hello"
-          strategy="afterInteractive"
-        />
+        {/* The site-wide chat widget (public/widget.js, data-slp-subdomain="hello") is off since 2026-12-29: it loads
+            https://hello.shortlistpass.com/embed, which no longer exists, so every page showed a "404" box. The file stays.
+            To bring it back: import Script from "next/script" and render
+            <Script src="/widget.js" data-slp-subdomain="hello" strategy="afterInteractive" /> here. */}
       </body>
     </html>
   );

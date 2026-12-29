@@ -92,8 +92,10 @@ export const ES: Record<string, string> = {
   in: "en",
   "ChatGPT and Claude": "ChatGPT y Claude",
   "too.": "también.",
-  "When someone asks their AI for a fade near them or nut-free Thai food, it can find your business, with your real hours and prices. They tap through and book or order on your page, and it lands in your app like any other customer. You can run your shop from ChatGPT or Claude too.":
-    "Cuando alguien le pide a su IA un degradado cerca o comida tailandesa sin nueces, puede encontrar tu negocio, con tu horario y tus precios reales. Tocan el enlace y agendan o piden en tu página, y llega a tu app como cualquier otro cliente. También puedes manejar tu negocio desde ChatGPT o Claude.",
+  // The paragraph is two text nodes around the "Ask us" link (mailto), so each part has its own line.
+  "When someone asks their AI for a fade near them or nut-free Thai food, it can find your business, with your real hours and prices. They tap through and book or order on your page, and it lands in your app like any other customer. Want to run your shop from ChatGPT or Claude?":
+    "Cuando alguien le pide a su IA un degradado cerca o comida tailandesa sin nueces, puede encontrar tu negocio, con tu horario y tus precios reales. Tocan el enlace y agendan o piden en tu página, y llega a tu app como cualquier otro cliente. ¿Quieres manejar tu negocio desde ChatGPT o Claude?",
+  "Ask us": "Pregúntanos",
   "People are asking": "La gente pregunta",
   "“Nut-free Thai near me?”": "“¿Comida tailandesa sin nueces cerca?”",
   "“Who’s open for brunch Sunday?”": "“¿Quién abre para brunch el domingo?”",

@@ -33,5 +33,5 @@ export function pageMeta({
   };
 }
 
-/** A card in /public/og: og-hoa.png, og-foodtrucks.png, og-brands.png, og-social.png, og-digital.png, og-agents.png. */
+/** A card in /public/og: og-hoa.png, og-foodtrucks.png, og-brands.png, og-social-2.png, og-digital.png, og-agents.png. */
 export const ogCard = (file: string, alt: string) => ({ url: `${SITE}/og/${file}`, alt });
