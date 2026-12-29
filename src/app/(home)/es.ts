@@ -1,4 +1,4 @@
-// Spanish for /new: every English line on the page (text, placeholders, labels) mapped to its Spanish.
+// Spanish for the home page ("/"): every English line on the page (text, placeholders, labels) mapped to its Spanish.
 // Keys are the English exactly as it shows on the page (spaces collapsed, curly quotes kept), including the copy
 // edits in page.tsx. A line missing here simply stays in English. The four hidden sections
 // (boss, ctrl, build, keep) are not translated yet: add their lines here before turning them back on.
@@ -92,22 +92,18 @@ export const ES: Record<string, string> = {
   in: "en",
   "ChatGPT and Claude": "ChatGPT y Claude",
   "too.": "también.",
-  "When someone asks their AI for a fade near them or nut-free Thai food, Shorty answers for your business with your real hours, prices and open slots. They book or order right there, and it lands in your app like any other customer. You can run your shop from ChatGPT or Claude too.":
-    "Cuando alguien le pide a su IA un degradado cerca o comida tailandesa sin nueces, Shorty contesta por tu negocio con tu horario, tus precios y tus espacios libres reales. Agendan o piden ahí mismo, y llega a tu app como cualquier otro cliente. También puedes manejar tu negocio desde ChatGPT o Claude.",
+  "When someone asks their AI for a fade near them or nut-free Thai food, it can find your business, with your real hours and prices. They tap through and book or order on your page, and it lands in your app like any other customer. You can run your shop from ChatGPT or Claude too.":
+    "Cuando alguien le pide a su IA un degradado cerca o comida tailandesa sin nueces, puede encontrar tu negocio, con tu horario y tus precios reales. Tocan el enlace y agendan o piden en tu página, y llega a tu app como cualquier otro cliente. También puedes manejar tu negocio desde ChatGPT o Claude.",
   "People are asking": "La gente pregunta",
   "“Nut-free Thai near me?”": "“¿Comida tailandesa sin nueces cerca?”",
   "“Who’s open for brunch Sunday?”": "“¿Quién abre para brunch el domingo?”",
   "“Car detailing tomorrow?”": "“¿Detallado de auto para mañana?”",
   "ChatGPT or Claude": "ChatGPT o Claude",
   "Barber in Conway open around 4 today?": "¿Barbero en Conway abierto hoy como a las 4?",
-  "Inkwell Barbers has two openings with Dre this afternoon. A fade is $35.":
-    "Inkwell Barbers tiene dos espacios con Dre esta tarde. Un degradado cuesta $35.",
+  "Inkwell Barbers is open till 7 today. A fade is $35.": "Inkwell Barbers abre hoy hasta las 7. Un degradado cuesta $35.",
   "Conway · open till 7pm": "Conway · abierto hasta las 7pm",
-  "Book with Dre": "Agendar con Dre",
+  "Book on their page": "Agendar en su página",
   "via Shortlist Pass": "vía Shortlist Pass",
-  "4:30 works.": "A las 4:30 está bien.",
-  "You're booked with Dre at 4:30. Confirmation is on its way by text.":
-    "Tu cita con Dre es a las 4:30. Te llega la confirmación por mensaje de texto.",
   "Ask anything": "Pregunta lo que sea",
 
   // Learns
@@ -159,4 +155,14 @@ export const ES: Record<string, string> = {
   "those other agents already use Shorty. When ChatGPT or Claude order from a business on Shortlist, Shorty is the one doing it.":
     "esos otros agentes ya usan a Shorty. Cuando ChatGPT o Claude piden en un negocio de Shortlist, Shorty es quien lo hace.",
   "Hire Shorty free.": "Contrata a Shorty gratis.",
+
+  // Footer (added in page.tsx, not in the handoff)
+  "For HOAs": "Para HOAs",
+  "Food trucks": "Camiones de comida",
+  "For brands": "Para marcas",
+  Social: "Redes sociales",
+  Digital: "Digital",
+  Privacy: "Privacidad",
+  Terms: "Términos",
+  "© 2026 Shortlist Pass Company": "© 2026 Shortlist Pass Company",
 };

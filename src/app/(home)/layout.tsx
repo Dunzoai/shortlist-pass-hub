@@ -1,43 +1,43 @@
 import type { Metadata } from "next";
-import { fraunces } from "@/lib/fonts";
-import { siteGraph, jsonLd } from "@/lib/structuredData";
+import "./new-home.css";
 
-// The homepage ("/"). A route group so it can have its own layout (cream page, the global nav hidden) without touching other pages.
-// The previous homepage lives at /classic.
-
-const TITLE = "Shortlist Pass | Meet Shorty, the coworker who never clocks out";
-const DESCRIPTION =
-  "Shorty is the AI coworker for small businesses: he answers your customers, takes orders and bookings, posts to social, and handles the busywork. Just text him. Free for HOAs.";
-const OG_IMAGE = { url: "/og-shorty.jpg", width: 1200, height: 630, alt: "Shorty, the Shortlist Pass mascot, waving in a paper-cut city next to the words Meet Shorty." };
+// The home page ("/"), v7 (handoff: shortlist-home-v7), live since 2026-12-29. Staged at /new before that, which now
+// redirects here. The previous home page is at /old. Title, description, share cards and structured data are in page.tsx.
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  keywords: ["Shortlist Pass", "Shorty", "AI assistant for small business", "AI agents", "customer messaging", "online ordering", "bookings", "HOA", "small business software"],
-  alternates: { canonical: "/", types: { "text/markdown": [{ url: "/AGENTS.md" }, { url: "/llms.txt" }] } },
-  icons: { icon: [{ url: "/shortlist-mint-mark.png", type: "image/png" }], apple: [{ url: "/shortlist-mint-mark.png" }] },
-  openGraph: { type: "website", url: "/", siteName: "Shortlist Pass", locale: "en_US", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }] },
+  title: { absolute: "Shortlist Pass: hire Shorty, your digital coworker" },
+  // Shorty favicon set (shorty-video-web package), for the home page only: the files live in /new-home/icons/, not the
+  // site root, so the rest of the site keeps its own icon.
+  icons: {
+    icon: [
+      { url: "/new-home/icons/favicon.ico", sizes: "any" },
+      { url: "/new-home/icons/favicon.svg", type: "image/svg+xml" },
+      { url: "/new-home/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/new-home/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/new-home/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
-export default function NewHomeLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function NewHomeV7Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={fraunces.variable}>
+    <>
+      {/* the fonts the handoff file loads (Inter 400-800, Inter Tight 600/700) */}
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700&display=swap"
+      />
       <style
         dangerouslySetInnerHTML={{
           __html: `
             body > nav, body > .nav, body > header { display: none !important; }
-            html, body { background: #f5eddc !important; }
+            html, body { margin: 0 !important; padding: 0 !important; background: #1f2124 !important; }
             #slp-widget-container, #slp-widget-iframe { display: none !important; }
           `,
         }}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteGraph()) }} />
       {children}
-    </div>
+    </>
   );
 }
