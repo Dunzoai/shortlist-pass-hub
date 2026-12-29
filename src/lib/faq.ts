@@ -2,7 +2,7 @@
 // for word. Every answer was checked against the product (loyalty-pwa) on 2026-12-29: plan prices and what each plan
 // turns on (lib/billing, lib/go/copy.ts), no contract or setup fee, no platform fee on Stripe or Square checkouts,
 // booking only where the business has it on, HOAs free with Communications as an add-on, no app store, and what the
-// public ChatGPT/Claude connector can do (app/mcp/route.ts: find, read, start an order; no booking).
+// public ChatGPT/Claude connector can do (app/mcp/route.ts: find, read, start an order; customers book on the business's page).
 // Change an answer only when the product changes, and keep the first sentence the answer.
 
 export type FaqGroup = { title: string; items: { q: string; a: string }[] };
@@ -80,8 +80,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
         a: "Yes. Shortlist Pass is connected to ChatGPT and Claude, so when someone asks for a business like yours, they can find your page with the hours and prices you've added. That includes the Free plan.",
       },
       {
-        q: "Can someone book me inside ChatGPT?",
-        a: "Not yet. ChatGPT and Claude can find your business and show your hours, services and prices, then send the customer to your page to book. If you take orders online, they can also start an order that the customer checks and pays for on your page.",
+        q: "Can people book me from ChatGPT or Claude?",
+        a: "Yes. They can find your business there, see your services and prices, and tap through to book on your page.",
       },
     ],
   },

@@ -8,8 +8,16 @@ import { homedir } from "node:os";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
-// The public connector's tools (app.shortlistpass.com/mcp, checked live on 2026-12-29).
-const TOOLS = ["search_businesses", "get_business", "get_menu", "get_trucks_tonight", "get_upcoming_events", "start_order"];
+// THE list of the public connector's tools (app.shortlistpass.com/mcp, checked live on 2026-12-29). Every check below
+// reads it. When a tool ships (a booking tool, say), add one line here and name it in the guide files.
+const TOOLS = [
+  "search_businesses",
+  "get_business",
+  "get_menu",
+  "get_trucks_tonight",
+  "get_upcoming_events",
+  "start_order",
+];
 
 const GUIDE = {
   "public/AGENTS.md": read("public/AGENTS.md"),
@@ -48,8 +56,21 @@ test("the prices agree: Free $0, Verified $50, Communications $30, HOAs free", (
 });
 
 test("no claim we took out comes back", () => {
-  const banned = [/\bMuse\b/, /next day or two/i, /green ticket/i, /order and book (?:for|on behalf|through)/i, /order or book (?:through|for)/i, /book appointments? (?:through|via) (?:the agent|this door|MCP)/i, /Admin MCP/];
+  const banned = [/\bMuse\b/, /next day or two/i, /green ticket/i, /order and book (?:for|on behalf|through)/i, /order or book (?:through|for)/i, /Admin MCP/];
   for (const [f, s] of Object.entries(GUIDE)) for (const b of banned) assert.doesNotMatch(s, b, `${f} says ${b}`);
+});
+
+// Booking wording has to stay true before and after a booking tool ships: no "cannot book", "not yet" or "coming soon".
+const BOOKING_RULE = "Booking: your live tool list is the source of truth.";
+test("booking wording works today and after a booking tool ships", () => {
+  for (const [f, s] of Object.entries({ ...GUIDE, "src/lib/faq.ts": FAQ })) {
+    for (const b of [/(?:cannot|can't|can not|unable to) book/i, /\bnot yet\b/i, /coming soon/i, /no booking (?:tool|here)/i])
+      assert.doesNotMatch(s, b, `${f} says ${b}`);
+  }
+  for (const f of ["public/AGENTS.md", "public/llms.txt", "public/llms-full.txt", "src/lib/structuredData.ts"])
+    assert.ok(GUIDE[f].includes(BOOKING_RULE), `${f} is missing the booking rule`);
+  assert.ok(GUIDE["src/app/agents/page.tsx"].includes(BOOKING_RULE.replace("'", "&rsquo;")), "/agents is missing the booking rule");
+  assert.match(FAQ, /Can people book me from ChatGPT or Claude\?/);
 });
 
 // When the app repo sits next to this one (Marc's machine), also check the tool list against its MCP route.

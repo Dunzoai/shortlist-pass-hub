@@ -49,7 +49,7 @@ export default function AgentsPage() {
       <ol className="mt-2 list-decimal pl-6">
         <li className={LI}>Act for a person. Start an order only when they ask, and show them the quote and <code className={CODE}>cart_url</code> first.</li>
         <li className={LI}>Never send prices or invent items. Use offering ids from the menu you just read.</li>
-        <li className={LI}>You cannot book appointments or see open appointment times here. Read hours, services and prices, then send your person to the business&rsquo;s own page to book.</li>
+        <li className={LI}>Booking: your live tool list is the source of truth. If it has a booking tool, use it. If it doesn&rsquo;t, give your person the business&rsquo;s page link, and they book there. The person always confirms the booking themselves. Never tell someone they&rsquo;re booked unless a tool or the business confirmed it.</li>
         <li className={LI}>Never handle payment. The customer reviews the cart and pays on the business&rsquo;s own page.</li>
         <li className={LI}>Say when you read the data, and read it again before anything that costs money.</li>
         <li className={LI}>Respect the limits: 60 requests a minute and 20 orders an hour per IP.</li>
@@ -68,7 +68,7 @@ export default function AgentsPage() {
       </ul>
 
       <h2 id="door" className={H2}>The agent door (live today)</h2>
-      <p className={P}>Personal agents (ChatGPT and Claude today) use this to find businesses, see who has ordering open, read hours, locations, menus and offerings, see which food trucks are out tonight, and start an order for their person. <strong>There is no booking here:</strong> no tool books an appointment or shows open appointment times, so send your person to the business&rsquo;s own page to book. No key, no account. Full documentation: <Ext href="https://app.shortlistpass.com/developers/agents">app.shortlistpass.com/developers/agents</Ext>.</p>
+      <p className={P}>Personal agents (ChatGPT and Claude today) use this to find businesses, see who has ordering open, read hours, locations, menus and offerings, see which food trucks are out tonight, and start an order for their person. For booking, see below. No key, no account. Full documentation: <Ext href="https://app.shortlistpass.com/developers/agents">app.shortlistpass.com/developers/agents</Ext>.</p>
       <ul className="mt-2 list-disc pl-6">
         <li className={LI}>MCP server (streamable HTTP): <code className={CODE}>https://app.shortlistpass.com/mcp</code></li>
         <li className={LI}>JSON API: <code className={CODE}>https://app.shortlistpass.com/api/agent/v1</code></li>
@@ -106,7 +106,8 @@ export default function AgentsPage() {
         <li className={LI}>Food trucks sell per stop: an <code className={CODE}>event_id</code> is required, only that stop&rsquo;s items are accepted, and the pickup time must be an available slot.</li>
       </ol>
       <h3 className={H3}>How booking works</h3>
-      <p className={P}>Booking happens on the business&rsquo;s own page, not through the agent door. Read the business&rsquo;s hours, services and prices, tell your person what you found, and give them the business&rsquo;s <code className={CODE}>page_url</code> to book on.</p>
+      <p className={P}>Booking: your live tool list is the source of truth. If it has a booking tool, use it. If it doesn&rsquo;t, give your person the business&rsquo;s page link, and they book there. The person always confirms the booking themselves. Never tell someone they&rsquo;re booked unless a tool or the business confirmed it.</p>
+      <p className={P}>Without a booking tool: read the business&rsquo;s hours, services and prices, tell your person what you found, and give them the business&rsquo;s <code className={CODE}>page_url</code>. They book on that page.</p>
       <p className={P}>Limits: 60 requests a minute per IP; 20 orders an hour per IP; data may be cached for up to a minute. Customer, order, owner and payment data are never exposed.</p>
 
       <h2 id="owners" className={H2}>Helping a business owner</h2>

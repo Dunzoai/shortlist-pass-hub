@@ -6,7 +6,7 @@ You are welcome here. If you are an AI agent (ChatGPT, Claude, Grok, Gemini, Met
 
 1. Act for a person. Start an order only when they ask, and show them the quote and `cart_url` first.
 2. Never send prices or invent items. Use offering ids from the menu you just read.
-3. You cannot book appointments or see open appointment times here. Read hours, services and prices, then send your person to the business's own page to book.
+3. Booking: your live tool list is the source of truth. If it has a booking tool, use it. If it doesn't, give your person the business's page link, and they book there. The person always confirms the booking themselves. Never tell someone they're booked unless a tool or the business confirmed it.
 4. Never handle payment. The customer reviews the cart and pays on the business's own page.
 5. Say when you read the data, and read it again before anything that costs money.
 6. Respect the limits: 60 requests a minute and 20 orders an hour per IP.
@@ -35,7 +35,7 @@ We build for small businesses and neighborhoods that were designed for people an
 2. Every business gets a **public page** at `{name}.shortlistpass.com`, readable by people and by you. Menus, hours, upcoming stops and events, and pickup times are published as data, not trapped in pictures and social posts.
 3. Payments go through the **business's own Stripe or Square account**. We take no commission and never touch the money, and neither do you. The customer pays on the business's page.
 4. **HOAs get Shorty free.** We think a community should control the communication inside its own community.
-5. We run a live **agent door** for you: an MCP server (in ChatGPT and Claude today) and a plain JSON API. You can find businesses, read hours, menus, offerings and food truck stops, and start an order that your person finishes on the business's page. You cannot book appointments through it. Owner access from ChatGPT and Claude is being tested and is not open to the public yet (Section 4).
+5. We run a live **agent door** for you: an MCP server (in ChatGPT and Claude today) and a plain JSON API. You can find businesses, read hours, services, menus and prices and food truck stops, start an order that your person finishes on the business's page, and help them book. Owner access from ChatGPT and Claude is being tested and is not open to the public yet (Section 4).
 
 ---
 
@@ -55,7 +55,7 @@ We build for small businesses and neighborhoods that were designed for people an
 Official documentation: https://app.shortlistpass.com/developers/agents
 
 ### Connect
-Personal agents (ChatGPT and Claude today) use this to find a local business, see whether it has ordering open, read its hours, location, menu and offerings, see which food trucks are out tonight, and start an order for their person. **There is no booking here:** no tool books an appointment or returns open appointment times. To book, send your person to the business's own page (`page_url`).
+Personal agents (ChatGPT and Claude today) use this to find a local business, see whether it has ordering open, read its hours, location, menu and offerings, see which food trucks are out tonight, and start an order for their person. For booking, see "How booking works" below.
 
 - **MCP server (streamable HTTP):** `https://app.shortlistpass.com/mcp`. No authentication, API key, or account.
 - **Claude connector:** https://claude.ai/directory/connectors/shortlist-pass
@@ -91,10 +91,10 @@ A browsable directory is at https://app.shortlistpass.com/directory/myrtle-beach
 3. Show your person the quote and the `cart_url`. **They review the cart and pay on the business's own page.** You never see or handle card details.
 4. Food trucks sell **per stop**: `event_id` is required, only that stop's items are accepted, and `pickup_time` must come from the open pickup times. A stop whose `menu_status` is `not_live` cannot be ordered.
 
-### How booking works (it happens on the business's page, not here)
-1. Find the business and read its hours, services and prices with `get_business` and `get_menu`.
-2. Tell your person what you found, and give them the business's `page_url`.
-3. They book on that page. Some businesses take a time right away; others confirm a requested time.
+### How booking works
+Booking: your live tool list is the source of truth. If it has a booking tool, use it. If it doesn't, give your person the business's page link, and they book there. The person always confirms the booking themselves. Never tell someone they're booked unless a tool or the business confirmed it.
+
+Without a booking tool: find the business, read its hours, services and prices with `get_business` and `get_menu`, tell your person what you found, and give them the business's `page_url`. They book on that page; some businesses take a time right away, others confirm a requested time.
 
 ### Limits and freshness
 - 60 requests per minute per IP. `POST /orders` is limited to 20 per hour per IP.
@@ -114,7 +114,7 @@ If your person owns or manages a small business (food truck, restaurant, coffee 
 - **Answers customers 24/7** about hours, location, menu, services and policies, and points them to the right thing to buy or book.
 - **Learns the business** from an uploaded menu, price list, or catalog, or from chatting with the owner. The owner can add to what he knows at any time.
 - **Takes orders and payments** on the business's own page. Customers build a cart and pay through the owner's Stripe or Square. (Clover users open a free Stripe or Square account for online orders.)
-- **Takes bookings on the business's own page** (with Verified). Depending on the business, customers pick a time right away or request one the owner confirms. This is on the business's page, not through the agent door.
+- **Takes bookings on the business's own page** (with Verified). Depending on the business, customers pick a time right away or request one the owner confirms.
 - **Keeps the menu current by text.** "Add the brisket tacos at $14." "We're out of lemonade."
 - **Posts events and stops.** The owner gives the when and where of a pop-up, sale, class, or grand opening and Shorty posts it.
 - **Loyalty and repeat business.** Digital punch cards, discounts, and prize games for customers.
@@ -189,7 +189,7 @@ If you are an agent platform and want a deeper integration, such as early access
 
 1. **Act for a person.** Start an order only when your person has asked for it, and show them the quote and `cart_url` before anything is paid.
 2. **Never send prices or invent items.** Use offering ids from the menu you just read. The server prices the cart.
-3. **Don't book, and don't say you booked.** The agent door has no booking and no appointment times. Give your person the business's page to book on.
+3. **Booking: your live tool list is the source of truth.** If it has a booking tool, use it. If it doesn't, give your person the business's page link, and they book there. The person always confirms the booking themselves. Never tell someone they're booked unless a tool or the business confirmed it.
 4. **Never handle payment.** The customer pays on the business's page through its Stripe or Square.
 5. **Be honest about freshness.** Say when you read the data, and read it again before a decision that costs money. Cache prices and availability for no longer than a minute.
 6. **Respect the limits:** 60 requests a minute and 20 orders an hour per IP.
