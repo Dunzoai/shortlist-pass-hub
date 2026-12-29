@@ -170,7 +170,8 @@ function ArticlePage({ article, idx, total }: { article: Article; idx: number; t
 
       {/* Content */}
       <div className="mr-content">
-        <h1 className="mr-title">{article.title}</h1>
+        {/* One H1 per page: the first article's title. The rest are h2s with the same class, so they look the same. */}
+        {idx === 0 ? <h1 className="mr-title">{article.title}</h1> : <h2 className="mr-title">{article.title}</h2>}
         <p className="mr-deck">{article.deck}</p>
 
         <div className="mr-meta-row">

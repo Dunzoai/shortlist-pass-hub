@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
-  title: "The Shortlist — Issue 01 · Spring 2026",
+export const metadata = pageMeta({
+  path: "/magazine",
+  title: "The Shortlist magazine, Issue 01 | Shortlist Pass",
   description:
-    "The Shortlist is a neighborhood magazine by Shortlist Pass — stories, lists, events and new businesses across town, all in one feed.",
-};
+    "The Shortlist is a neighborhood magazine by Shortlist Pass: stories, lists, events and new businesses across town, all in one feed.",
+});
 
 export default function MagazineLayout({
   children,

@@ -251,9 +251,10 @@ function PhoneMockupSection() {
     <AnimatedSection className="bg-[#1a1a1a] py-16 md:py-24 px-6 overflow-hidden">
       <div className="max-w-4xl mx-auto">
         {/* Headline */}
-        <h2 className="text-2xl md:text-4xl font-bold text-[#f5f5f5] text-center mb-12">
+        {/* The page's one H1 (the hero above is a typewriter paragraph). Same classes, so it looks the same. */}
+        <h1 className="text-2xl md:text-4xl font-bold text-[#f5f5f5] text-center mb-12">
           Meet your new 24/7 SmartAssistant.
-        </h2>
+        </h1>
 
         {/* Phone Frame */}
         <div className="flex justify-center mb-12">

@@ -152,8 +152,8 @@ export const ES: Record<string, string> = {
   "Unlimited flyers": "Volantes ilimitados",
   "Cancel anytime. No contract. No setup fee.": "Cancela cuando quieras. Sin contrato. Sin costo de instalación.",
   "Fun fact:": "Dato curioso:",
-  "those other agents already use Shorty. When ChatGPT or Claude order from a business on Shortlist, Shorty is the one doing it.":
-    "esos otros agentes ya usan a Shorty. Cuando ChatGPT o Claude piden en un negocio de Shortlist, Shorty es quien lo hace.",
+  "ChatGPT and Claude already use Shortlist. They can find your business and start an order for your customer.":
+    "ChatGPT y Claude ya usan Shortlist. Pueden encontrar tu negocio y empezar un pedido para tu cliente.",
   "Hire Shorty free.": "Contrata a Shorty gratis.",
 
   // Footer (added in page.tsx, not in the handoff)
@@ -164,5 +164,6 @@ export const ES: Record<string, string> = {
   Digital: "Digital",
   Privacy: "Privacidad",
   Terms: "Términos",
+  FAQ: "Preguntas",
   "© 2026 Shortlist Pass Company": "© 2026 Shortlist Pass Company",
 };

@@ -1,11 +1,12 @@
 import Image from "next/image";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
-  title: "Portfolio | The Shortlist Co",
+export const metadata = pageMeta({
+  path: "/portfolio",
+  title: "Our work: websites for local businesses | Shortlist Pass",
   description:
-    "Websites we've built for local businesses on the Grand Strand — from food trucks to taprooms to real estate.",
-};
+    "Websites we've built for local businesses on the Grand Strand, from a food truck and a taproom to real estate and tutoring.",
+});
 
 const projects = [
   {

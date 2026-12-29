@@ -25,26 +25,29 @@ export const SOFTWARE = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web, installable web app",
   description:
-    "Shorty is an AI coworker for small businesses and HOAs. He answers customers around the clock, takes orders and bookings, posts events, writes emails and newsletters, and reports on the week. Owners just text him. Each business also gets a public page that AI agents can read and act on.",
+    "Shorty is an AI coworker for small businesses and HOAs. He answers customers around the clock, takes orders and bookings on the business's own page, posts events, writes emails and newsletters, and reports on the week. Owners just text him. Each business also gets a public page that ChatGPT and Claude can find and start orders from.",
   url: SITE,
   publisher: { "@id": `${SITE}/#org` },
   offers: [
-    { "@type": "Offer", name: "Verified Shorty", price: "50", priceCurrency: "USD", url: "https://app.shortlistpass.com/go", description: "Answers customers 24/7, ordering, bookings, reports. Per month. Cancel anytime." },
-    { "@type": "Offer", name: "Free Shorty", price: "0", priceCurrency: "USD", url: "https://app.shortlistpass.com/freeshorty", description: "Add your offerings and Shorty chats with customers about your business. No ordering, booking or marketing." },
-    { "@type": "Offer", name: "Shorty for HOAs", price: "0", priceCurrency: "USD", url: `${SITE}/smartassistant/hoa`, description: "Free for every HOA." },
+    { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD", url: "https://app.shortlistpass.com/freeshorty", description: "The business's page, and Shorty answering customers from what the owner teaches him. No ordering or booking." },
+    { "@type": "Offer", name: "Verified", price: "50", priceCurrency: "USD", url: "https://app.shortlistpass.com/go", description: "Orders, bookings and reports. Per month. No contract, cancel anytime." },
+    { "@type": "Offer", name: "Communications", price: "30", priceCurrency: "USD", description: "Texts to customers, posts to Instagram and Facebook, comment and DM replies. Per month. Works with or without Verified." },
+    { "@type": "Offer", name: "Shorty for HOAs", price: "0", priceCurrency: "USD", url: `${SITE}/smartassistant/hoa`, description: "Free for every HOA. Texting and Facebook posting are the Communications add-on." },
   ],
 };
 
+// The questions on /agents (for agents and the people who send them). /faq has its own list in src/lib/faq.ts.
 export const FAQ: { q: string; a: string }[] = [
-  { q: "What is Shortlist Pass?", a: "Shortlist Pass makes Shorty, an AI coworker for small businesses and HOAs, and gives each business a public page that AI agents such as ChatGPT and Claude can read and act on." },
-  { q: "How can an AI agent use Shortlist Pass today?", a: "Through the MCP server at https://app.shortlistpass.com/mcp or the plain JSON API at https://app.shortlistpass.com/api/agent/v1. No key or account is needed. An agent can search businesses, read a business, its menu and upcoming events, and start an order that returns a cart link." },
+  { q: "What is Shortlist Pass?", a: "Shortlist Pass makes Shorty, an AI coworker for small businesses and HOAs, and gives each business a public page that AI agents such as ChatGPT and Claude can read and start orders from." },
+  { q: "How can an AI agent use Shortlist Pass today?", a: "Through the MCP server at https://app.shortlistpass.com/mcp or the plain JSON API at https://app.shortlistpass.com/api/agent/v1. No key or account is needed. An agent can search businesses, read a business, its menu and upcoming events, see which food trucks are out tonight, and start an order that returns a cart link." },
+  { q: "Can an agent book an appointment?", a: "No. The agent door has no booking and no appointment times. An agent reads the business's hours, services and prices and sends the person to the business's own page to book." },
   { q: "Does an agent handle payment?", a: "No. The agent sends offering ids and quantities, never prices. The server prices the cart and returns a cart_url on the business's own page, where the customer reviews the order and pays through the business's Stripe or Square. The cart expires in 30 minutes." },
-  { q: "How does a business owner use Shorty to run the business?", a: "The owner texts Shorty. He answers customers around the clock, takes orders and bookings, keeps the menu current, posts events, runs loyalty punch cards, writes emails, newsletters and social posts for approval, and reports on the week. The owner says yes and he gets it done." },
-  { q: "How does an HOA use Shorty?", a: "The board runs community communication in one official app instead of a Facebook group. Shorty answers residents' rule questions from the board's own documents, handles event RSVPs, sends targeted push notifications, collects issue reports and writes an automated newsletter. It is free for every HOA." },
-  { q: "How much does it cost?", a: "Verified Shorty is $50 per month. Free Shorty is $0 with limited knowledge and no ordering, booking or marketing. HOAs are free. Texting and social posting are add-ons. Confirm current pricing at https://app.shortlistpass.com/go." },
-  { q: "Can an agent set up or edit a business on the Shortlist?", a: "An Admin MCP is being built now and is expected to ship over the next day or two. It will let an owner's agent set up and edit menus, offerings, events and pictures, post to Instagram and Facebook (stories and feeds), respond to comments and DMs, send push notifications, texts and emails to customers, and over time do essentially anything an owner can do on the Shortlist. Until it ships, owners run Shorty by text and in the Shortlist app. Early access: hello@shortlistpass.com." },
-  { q: "Which AI agents work with Shortlist Pass?", a: "The customer-side MCP is integrated with ChatGPT and Claude today, with Muse coming soon. Personal agents use it to find businesses, see who has ordering open, hours, locations, menus and offerings, and order and book for their person." },
-  { q: "Does Shortlist Pass touch the money?", a: "No. Payments go through the business's own Stripe or Square account." },
+  { q: "How does a business owner use Shorty to run the business?", a: "The owner texts Shorty. He answers customers around the clock, takes orders and bookings on the business's page, keeps the menu current, posts events, runs loyalty punch cards, writes emails, newsletters and social posts for approval, and reports on the week. The owner says yes and he gets it done." },
+  { q: "How does an HOA use Shorty?", a: "The board runs community communication in one official app instead of a Facebook group. Shorty answers residents' rule questions from the board's own documents, handles event RSVPs, sends targeted push notifications, collects issue reports and writes a newsletter. It is free for every HOA; texting and Facebook posting are the Communications add-on." },
+  { q: "How much does it cost?", a: "Free is $0. Verified is $50 per month for orders, bookings and reports. Communications is $30 per month for texts, Instagram and Facebook posts, and comment and DM replies, with or without Verified. HOAs are free. No contract and no setup fee. Confirm current pricing at signup." },
+  { q: "Can an owner's agent set up or edit a business on the Shortlist?", a: "Not yet for the public. Owner access from ChatGPT and Claude is being tested and is not open to the public. Until it is, owners run Shorty by text and in the Shortlist app. Early access: hello@shortlistpass.com." },
+  { q: "Which AI agents work with Shortlist Pass?", a: "The customer-side MCP works in ChatGPT and Claude today. Agents use it to find businesses, read hours, locations, menus and offerings, and start orders for their person." },
+  { q: "Does Shortlist Pass touch the money?", a: "No. Payments go through the business's own Stripe or Square account, and Shortlist Pass takes no commission." },
 ];
 
 const FAQ_PAGE = {
@@ -54,6 +57,13 @@ const FAQ_PAGE = {
 
 export const siteGraph = () => ({ "@context": "https://schema.org", "@graph": [ORGANIZATION, SOFTWARE] });
 export const agentsGraph = () => ({ "@context": "https://schema.org", "@graph": [ORGANIZATION, SOFTWARE, FAQ_PAGE] });
+
+/** FAQPage data for any list of questions, word for word as the page shows them. */
+export const faqPage = (items: { q: string; a: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+});
 
 /** Serialised for a <script type="application/ld+json">. `<` is escaped so no value can close the tag. */
 export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");

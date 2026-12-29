@@ -27,36 +27,28 @@ export const metadata: Metadata = {
       { url: "/shortlist-logo-ivory-transparent.png", sizes: "180x180", type: "image/png" },
     ],
   },
-  title: "The Shortlist Co | We Help Small Businesses Show Up Like Big Ones",
-  description: "Social media management, Smart Assistant, websites and custom apps built to make customers choose you. Get seen, look legit, and convert more customers.",
-  keywords: ["small business", "social media management", "Smart Assistant", "websites", "custom apps", "digital marketing", "local business"],
-  authors: [{ name: "The Shortlist Co" }],
-  creator: "The Shortlist Co",
+  // The fallback for any page without its own settings. No canonical here: a page that inherited one would claim to be the home page.
+  // Every public page sets its own title, description, canonical and share card (see src/lib/pageMeta.ts).
+  title: "Shortlist Pass",
+  description:
+    "Shortlist Pass makes Shorty, the AI coworker for small businesses. He answers customers 24/7, takes orders and bookings, and posts for you.",
+  keywords: ["Shortlist Pass", "Shorty", "AI assistant for small business", "online ordering", "bookings", "small business"],
+  authors: [{ name: "Shortlist Pass Company" }],
+  creator: "Shortlist Pass Company",
   metadataBase: new URL("https://www.shortlistpass.com"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://www.shortlistpass.com",
-    siteName: "The Shortlist Co",
-    title: "The Shortlist Co | We Help Small Businesses Show Up Like Big Ones",
-    description: "Social media management, Smart Assistant, websites and custom apps built to make customers choose you.",
-    images: [
-      {
-        url: "https://www.shortlistpass.com/social-share.png",
-        width: 1200,
-        height: 630,
-        alt: "The Shortlist Co - We help small businesses show up like big ones",
-      },
-    ],
+    siteName: "Shortlist Pass",
+    title: "Shortlist Pass",
+    description: "Shorty is your AI employee. He answers, books, posts and sells for your small business.",
+    images: [{ url: "https://www.shortlistpass.com/og/shorty-og-en.png", width: 1200, height: 630, alt: "Shorty is your AI employee" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Shortlist Co | We Help Small Businesses Show Up Like Big Ones",
-    description: "Social media management, Smart Assistant, websites and custom apps built to make customers choose you.",
-    images: ["https://www.shortlistpass.com/social-share.png"],
+    title: "Shortlist Pass",
+    description: "Shorty is your AI employee. He answers, books, posts and sells for your small business.",
+    images: ["https://www.shortlistpass.com/og/shorty-og-en.png"],
   },
   robots: {
     index: true,

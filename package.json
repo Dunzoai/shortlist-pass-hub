@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --test tests/*.test.mjs",
     "remotion:studio": "remotion studio src/remotion/index.ts",
     "remotion:render": "remotion render src/remotion/index.ts SmartPagePromo out/SmartPagePromo.mp4",
     "remotion:render:commercial": "remotion render src/remotion/index.ts SmartPageCommercial out/SmartPageCommercial.mp4",

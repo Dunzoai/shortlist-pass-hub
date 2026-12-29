@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { V7_MARKUP } from "./markup";
 import { V7Runner } from "./V7Runner";
 import { ShortyVideo } from "./ShortyVideo";
-import { ORGANIZATION, jsonLd } from "@/lib/structuredData";
+import { jsonLd } from "@/lib/structuredData";
+import { FOOTER, FOOTER_CSS } from "@/components/new-home/v7Footer";
 
 // The handoff markup (markup.ts) stays exactly as delivered. This file decides which sections show, in what order,
 // and carries the copy edits made since the handoff. Nothing is deleted: a hidden section is still on the page,
@@ -64,6 +65,12 @@ const COPY: [string, string, string][] = [
     "sec-tips",
     "then brings you ideas with the work already done. You just tap yes.</p>",
     "then brings you ideas with the work already done. You just tap yes. Nothing goes out without your OK, unless you tell him it can.</p>",
+  ],
+  // 2026-12-29: the agents don't go through Shorty; they use the public connector, which finds a business and starts an order.
+  [
+    "sec-close",
+    "<b>Fun fact:</b> those other agents already use Shorty. When ChatGPT or Claude order from a business on Shortlist, Shorty is the one doing it.</p>",
+    "<b>Fun fact:</b> ChatGPT and Claude already use Shortlist. They can find your business and start an order for your customer.</p>",
   ],
 ];
 
@@ -133,39 +140,14 @@ const VIDEO_CSS =
   "#sec-video .wrap{max-width:1200px}#sec-video .shorty-video{margin-top:48px}" +
   "@media (max-width:767px){#sec-video .v7{padding-left:16px;padding-right:16px}#sec-video .shorty-video{margin-top:32px}}";
 
-// A slim footer under the last section (added 2026-12-29, not in the handoff), in the page's own dark look.
-// It sits inside #v7, so the EN | ES toggle translates it from es.ts like everything else.
-const FOOTER =
-  '<footer id="sec-foot"><div class="ft">' +
-  '<div class="ft-top"><a class="ft-brand" href="/"><img src="/shortlist-mint-mark.png" alt="" width="26" height="26">Shortlist Pass</a>' +
-  '<nav class="ft-links" aria-label="More from Shortlist Pass">' +
-  '<a href="/old#hoa">For HOAs</a><a href="https://trucks.shortlistpass.com">Food trucks</a><a href="/brands">For brands</a>' +
-  '<a href="/social">Social</a><a href="/digital">Digital</a></nav></div>' +
-  '<div class="ft-bot"><div class="ft-contact"><a href="mailto:connect@shortlistpass.com">connect@shortlistpass.com</a>' +
-  '<a href="https://www.instagram.com/shortlistpass" target="_blank" rel="noopener noreferrer">Instagram</a>' +
-  '<a href="https://www.facebook.com/shortlistpass" target="_blank" rel="noopener noreferrer">Facebook</a></div>' +
-  '<div class="ft-legal"><span>© 2026 Shortlist Pass Company</span>' +
-  '<a href="https://app.shortlistpass.com/privacy">Privacy</a><a href="https://app.shortlistpass.com/terms">Terms</a></div></div>' +
-  "</div></footer>";
-const FOOTER_CSS =
-  "#v7 #sec-foot{display:block;background:#141517;border-top:1px solid rgba(243,242,238,.08);color:#8f938e;" +
-  "font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.4}" +
-  "#v7 #sec-foot .ft{max-width:1200px;margin:0 auto;padding:36px 28px 30px;box-sizing:border-box}" +
-  "#v7 #sec-foot .ft-top,#v7 #sec-foot .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 32px}" +
-  "#v7 #sec-foot .ft-bot{margin-top:24px;padding-top:20px;border-top:1px solid rgba(243,242,238,.08)}" +
-  "#v7 #sec-foot .ft-links,#v7 #sec-foot .ft-contact,#v7 #sec-foot .ft-legal{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}" +
-  "#v7 #sec-foot a{color:#f3f2ee;text-decoration:none}" +
-  "#v7 #sec-foot a:hover{color:#71EEB8}" +
-  "#v7 #sec-foot .ft-legal a,#v7 #sec-foot .ft-legal span{color:#8f938e;font-size:13px}" +
-  "#v7 #sec-foot .ft-brand{display:flex;align-items:center;gap:10px;font-family:'Inter Tight',Inter,sans-serif;font-weight:700;font-size:17px}" +
-  "#v7 #sec-foot .ft-brand img{display:block;width:26px;height:26px}" +
-  "#v7 #sec-foot a:focus-visible{outline:2px solid #71EEB8;outline-offset:3px;border-radius:4px}" +
-  "@media (max-width:640px){#v7 #sec-foot .ft{padding:30px 20px 26px}" +
-  "#v7 #sec-foot .ft-top,#v7 #sec-foot .ft-bot{flex-direction:column;align-items:flex-start}" +
-  "#v7 #sec-foot .ft-links,#v7 #sec-foot .ft-contact{gap:10px 20px}}";
-
 // With the time buttons gone from the ChatGPT demo card, the button keeps the space they gave it.
-const FIND_CSS = "#sec-find .bk{margin-top:12px}";
+// The chat ends at the card now, so the chat box is shorter (690px -> 550px on desktop, measured: the card ends ~440px
+// in, ~460px in Spanish). On desktop it shrinks evenly top and bottom inside its column, so the text beside it and the
+// section don't move. On phones (stacked) the box itself is shorter.
+const FIND_CSS =
+  "#sec-find .bk{margin-top:12px}" +
+  "#sec-find .win{top:90px;bottom:80px}" +
+  "@media (max-width:900px){#sec-find .vis{height:545px}#sec-find .win{top:0;bottom:0}}";
 
 // The page alternates these two backgrounds down the visible sections, starting with the hero on the first.
 const BG = ["#1f2124", "#18191b"];
@@ -228,7 +210,7 @@ const SHARE = {
     title: "Shorty is your AI employee",
     description: "He answers, books, posts and sells for your small business. Watch the video.",
     search:
-      "Shorty is the AI coworker for small businesses. He answers customers 24/7, takes orders and bookings, posts to social and texts your regulars. Start free; Verified is $50 a month.",
+      "Shorty is the AI coworker for small businesses. He answers customers 24/7, takes orders and bookings, posts to social and texts your regulars. Start free.",
     image: `${SITE}/og/shorty-og-en.png`,
   },
   es: {
@@ -238,7 +220,7 @@ const SHARE = {
     title: "Shorty es tu empleado con IA",
     description: "Responde, agenda, publica y vende por tu negocio. Mira el video.",
     search:
-      "Shorty es el compañero de trabajo con IA para pequeños negocios. Responde a tus clientes 24/7, toma pedidos y citas, publica en redes y escribe a tus clientes frecuentes. Empieza gratis; Verified cuesta $50 al mes.",
+      "Shorty es tu compañero con IA para pequeños negocios. Responde 24/7, toma pedidos y citas, publica en redes y escribe a tus clientes. Empieza gratis.",
     image: `${SITE}/og/shorty-og-es.png`,
   },
 };
@@ -272,7 +254,16 @@ export async function generateMetadata({
 const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
-    ORGANIZATION,
+    // Only what the page shows: the name, the footer's email, Instagram and Facebook.
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#org`,
+      name: "Shortlist Pass Company",
+      alternateName: "Shortlist Pass",
+      url: SITE,
+      sameAs: ["https://www.instagram.com/shortlistpass", "https://www.facebook.com/shortlistpass"],
+      contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: "connect@shortlistpass.com" }],
+    },
     {
       "@type": "WebSite",
       "@id": `${SITE}/#site`,
